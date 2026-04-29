@@ -1,17 +1,20 @@
 'use strict'
 
-const countries = {
-    title: 'Ukraine',
-    capital: 'Kiyv',
-    population: 40,
-    area: 603628,
+function Country(title, capital, population, area){
+    this.title = title;
+    this.capital = capital;
+    this.population = population;
+    this.area = area;
 
-    showCountry(){
-        return (`Держава ${countries.title}, 
-        стлолиця - ${countries.capital}, 
-        населення ${countries.population} млн. осіб, 
-        площа ${countries.area} км квадратних.`)
+    this.showCountry = function(){
+        return (`Держава ${this.title}, 
+        стлолиця - ${this.capital}, 
+        населення ${this.population} млн. осіб, 
+        площа ${this.area} км квадратних.`) 
     }
 }
 
-console.log(countries.showCountry());
+const ua = new Country('Україна', 'Київ', 40, 603628);
+const uk = new Country('Великобританія', 'Лондон', 70, 243610);
+
+console.log(ua);
